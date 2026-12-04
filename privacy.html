@@ -5,82 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Notch</title>
 <meta name="description" content="Notch for iOS collects no data. Everything stays on your iPhone.">
-<style>
-  :root {
-    --bg: #f2f4f3;
-    --surface: #ffffff;
-    --text: #1c2220;
-    --dim: #68726e;
-    --accent: #2f8f7d;
-    --rule: #e0e5e3;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #111513;
-      --surface: #1a201e;
-      --text: #e8ecea;
-      --dim: #9aa4a0;
-      --accent: #5fc3ae;
-      --rule: #2a322f;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #111513;
-    --surface: #1a201e;
-    --text: #e8ecea;
-    --dim: #9aa4a0;
-    --accent: #5fc3ae;
-    --rule: #2a322f;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 0 16px 80px;
-    background: var(--bg);
-    color: var(--text);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  main { max-width: 42rem; margin: 0 auto; }
-  header { padding: 56px 0 8px; }
-  .eyebrow {
-    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--dim); margin: 0 0 10px;
-  }
-  h1 { font-size: clamp(30px, 7vw, 42px); line-height: 1.15; margin: 0 0 6px; letter-spacing: -.02em; }
-  .updated { color: var(--dim); font-size: 14px; margin: 0 0 32px; }
-  h2 {
-    font-size: 21px; margin: 40px 0 12px; letter-spacing: -.01em;
-    padding-top: 24px; border-top: 1px solid var(--rule);
-  }
-  h2:first-of-type { border-top: 0; padding-top: 0; }
-  p { margin: 0 0 16px; }
-  ul { margin: 0 0 16px; padding-left: 22px; }
-  li { margin-bottom: 8px; }
-  strong { font-weight: 600; }
-  .lede {
-    background: var(--surface);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 12px 12px 0;
-    padding: 20px 22px;
-    margin: 0 0 8px;
-  }
-  .lede p:last-child { margin-bottom: 0; }
-  .contact {
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    padding: 20px 22px;
-    margin-top: 8px;
-  }
-  .contact a { color: var(--accent); }
-  footer {
-    margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule);
-    color: var(--dim); font-size: 14px;
-  }
-</style>
+<link rel="icon" href="assets/img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/page.css">
 </head>
 <body>
+<a class="bar" href="index.html">
+  <img src="assets/img/icon-64.png" width="28" height="28" alt="">
+  <span>Notch</span>
+  <span class="back">Privacy</span>
+</a>
 <main>
   <header>
     <p class="eyebrow">Notch</p>
@@ -116,17 +52,23 @@
   <p>Off by default. Nothing in this section happens unless you turn on <strong>Share my
   training</strong> in Setup and invite someone.</p>
   <ul>
-    <li><strong>What a partner can read.</strong> For every session you finish after you
-      turn sharing on: the date, how long it took, the routine&rsquo;s name, and for each
+    <li><strong>What a partner can read.</strong> Every session you have finished, and
+      every one you finish afterwards: the date, how long
+      it took, the routine&rsquo;s name, and for each
       exercise the weight, the reps and the reps in reserve. They also see
       <strong>the name on your Apple ID</strong>, because that is how iCloud identifies you
       to someone you share with.</li>
     <li><strong>What a partner can never read.</strong> Your body weight, your
       measurements, your progress photos, your food and nutrition, and anything else in the
       app. None of it is included in what is shared, and none of it is sent anywhere.</li>
-    <li><strong>They can read your whole shared history.</strong> Someone you invite today
-      can read every session published since you first turned sharing on — not only the
-      ones from after they joined.</li>
+    <li><strong>Inviting someone sends your training with the invitation.</strong>
+      Making an invitation publishes the sessions you have finished, including any from
+      before you switched sharing on. Everyone you have invited reads the same history,
+      not only the sessions from after they joined.</li>
+    <li><strong>Deleting a session removes it from them too.</strong> A session you delete
+      in the app is withdrawn from iCloud, so it leaves your partners&rsquo; phones as well
+      as yours. That is the control over anything already shared, alongside removing the
+      partner entirely.</li>
     <li><strong>It runs one way.</strong> Inviting someone lets them read your training. It
       does not let you read theirs: they have to invite you separately. Neither of you can
       see the other by acting alone.</li>
@@ -141,6 +83,10 @@
       training off their device, including sessions they have already seen. Turning Share my
       training off ends every arrangement at once and does the same for everyone. Neither is
       a request to them — their copy goes with their access.</li>
+    <li><strong>Ending a code ends it permanently.</strong> The code you hand out is the
+      whole of the access, so ending it removes everyone who joined with it. It cannot be
+      reopened: the next invitation you make produces a different code, and every code you
+      gave out before then stops working for good.</li>
     <li><strong>Names you give people.</strong> If you rename a partner inside Notch, that
       name is stored only on your iPhone. They never see it and it is never sent
       anywhere.</li>

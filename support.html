@@ -5,55 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support — Notch</title>
 <meta name="description" content="Help and contact for Notch, the strength training app for iPhone.">
-<style>
-  :root {
-    --bg: #f2f4f3;
-    --surface: #ffffff;
-    --text: #1c2220;
-    --dim: #68726e;
-    --accent: #2f8f7d;
-    --rule: #e0e5e3;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #111513; --surface: #1a201e; --text: #e8ecea;
-      --dim: #9aa4a0; --accent: #5fc3ae; --rule: #2a322f;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #111513; --surface: #1a201e; --text: #e8ecea;
-    --dim: #9aa4a0; --accent: #5fc3ae; --rule: #2a322f;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 0 16px 80px;
-    background: var(--bg); color: var(--text);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  main { max-width: 42rem; margin: 0 auto; }
-  header { padding: 56px 0 28px; }
-  .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 10px; }
-  h1 { font-size: clamp(30px, 7vw, 42px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -.02em; }
-  .sub { color: var(--dim); margin: 0; }
-  h2 { font-size: 21px; margin: 38px 0 14px; letter-spacing: -.01em; }
-  p { margin: 0 0 16px; }
-  .q {
-    background: var(--surface); border: 1px solid var(--rule);
-    border-radius: 12px; padding: 18px 20px; margin-bottom: 12px;
-  }
-  .q h3 { margin: 0 0 8px; font-size: 16px; }
-  .q p:last-child { margin-bottom: 0; }
-  .contact {
-    background: var(--surface); border-left: 3px solid var(--accent);
-    border-radius: 0 12px 12px 0; padding: 20px 22px; margin-top: 8px;
-  }
-  .contact p:last-child { margin-bottom: 0; }
-  a { color: var(--accent); }
-  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--dim); font-size: 14px; }
-</style>
+<link rel="icon" href="assets/img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/page.css">
 </head>
 <body>
+<a class="bar" href="index.html">
+  <img src="assets/img/icon-64.png" width="28" height="28" alt="">
+  <span>Notch</span>
+  <span class="back">Support</span>
+</a>
 <main>
   <header>
     <p class="eyebrow">Notch</p>
@@ -64,7 +27,7 @@
   <h2>Common questions</h2>
 
   <div class="q">
-    <h3>My weight and calories aren't showing up</h3>
+    <h3>My weight and calories aren&rsquo;t showing up</h3>
     <p>Notch reads both from Apple Health. Open the Health app, go to Sharing → Apps →
     Notch, and check the switches are on. If a screen shows a "Showing example data"
     banner, Health has not returned anything yet — those figures are generated, not yours.</p>
@@ -102,7 +65,7 @@
   <div class="contact">
     <p>Bugs, questions or feature requests:</p>
     <p><strong><a href="mailto:notch.app.support26@gmail.com">notch.app.support26@gmail.com</a></strong></p>
-    <p>If you're reporting a bug, your iPhone model and iOS version help a lot.</p>
+    <p>If you&rsquo;re reporting a bug, your iPhone model and iOS version help a lot.</p>
   </div>
 
   <footer>

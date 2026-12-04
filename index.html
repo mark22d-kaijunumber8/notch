@@ -1,45 +1,661 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Notch</title>
-<meta name="description" content="Notch — strength training for iPhone.">
-<style>
-  :root { --bg:#f2f4f3; --surface:#fff; --text:#1c2220; --dim:#68726e; --accent:#2f8f7d; --rule:#e0e5e3; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-    --bg:#111513; --surface:#1a201e; --text:#e8ecea; --dim:#9aa4a0; --accent:#5fc3ae; --rule:#2a322f; } }
-  :root[data-theme="dark"] { --bg:#111513; --surface:#1a201e; --text:#e8ecea; --dim:#9aa4a0; --accent:#5fc3ae; --rule:#2a322f; }
-  * { box-sizing:border-box; }
-  body { margin:0; padding:0 16px 80px; background:var(--bg); color:var(--text);
-    font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased; }
-  main { max-width:34rem; margin:0 auto; }
-  header { padding:72px 0 10px; }
-  .eyebrow { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin:0 0 12px; }
-  h1 { font-size:clamp(34px,8vw,46px); line-height:1.1; margin:0 0 10px; letter-spacing:-.02em; }
-  .sub { color:var(--dim); margin:0 0 36px; font-size:19px; }
-  .links { display:grid; gap:12px; }
-  a.card { display:block; background:var(--surface); border:1px solid var(--rule); border-radius:12px;
-    padding:18px 20px; text-decoration:none; color:var(--text); }
-  a.card:hover { border-color:var(--accent); }
-  a.card strong { display:block; margin-bottom:3px; }
-  a.card span { color:var(--dim); font-size:15px; }
-  footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--rule); color:var(--dim); font-size:14px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Notch – Evidence-based Hypertrophy Tracker for iPhone and Apple Watch</title>
+  <meta name="description" content="Notch writes today's session from what you actually lifted last time, and every rule it follows traces back to a named paper. Reads your scale and your food through Apple Health. Logs from your wrist. Free, no account.">
+  <link rel="canonical" href="https://mark22d-kaijunumber8.github.io/notch/">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fbfcfb">
+  <meta name="apple-itunes-app" content="app-id=6836153784">
+  <link rel="icon" href="assets/img/icon-64.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Notch">
+  <meta property="og:title" content="Notch – evidence-based hypertrophy tracking">
+  <meta property="og:description" content="Ten papers, wired to ten decisions. Every session built from the one before it. Free for iPhone and Apple Watch.">
+  <meta property="og:url" content="https://mark22d-kaijunumber8.github.io/notch/">
+  <meta property="og:image" content="https://mark22d-kaijunumber8.github.io/notch/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/screen-plan-480.avif 480w, assets/img/screen-plan-960.avif 960w" imagesizes="(max-width: 920px) 190px, 310px" fetchpriority="high">
+  <link rel="stylesheet" href="assets/v2.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script defer src="assets/v2.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Notch: Hypertrophy Tracker",
+    "description": "Builds today’s training session from your own history — the weights, the rep targets and the reps in reserve — and never asks for less work than the session before. Every rule traces to published research.",
+    "operatingSystem": "iOS 26.0 or later, watchOS 11.0 or later",
+    "applicationCategory": "HealthApplication",
+    "url": "https://mark22d-kaijunumber8.github.io/notch/",
+    "downloadUrl": "https://apps.apple.com/app/notch-hypertrophy-tracker/id6836153784",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
 <body>
-<main>
-  <header>
-    <p class="eyebrow">Notch</p>
-    <h1>Lift more than last time.</h1>
-    <p class="sub">Strength training for iPhone.</p>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="mark" href="#top" aria-label="Notch, back to top">
+      <img src="assets/img/icon-64.png" width="25" height="25" alt="">
+      <span>Notch</span>
+    </a>
+    <nav>
+      <a class="opt" href="#evidence">Evidence</a>
+      <a class="opt" href="#engine">The engine</a>
+      <a class="opt" href="#partners">Partners</a>
+      <a href="support.html">Support</a>
+      <a class="btn" href="https://apps.apple.com/app/notch-hypertrophy-tracker/id6836153784">Get Notch</a>
+    </nav>
+    <i class="bar-p" aria-hidden="true"></i>
   </header>
-  <div class="links">
-    <a class="card" href="privacy.html"><strong>Privacy Policy</strong><span>What the app stores, and what it never does.</span></a>
-    <a class="card" href="support.html"><strong>Support</strong><span>Common questions, and how to get in touch.</span></a>
-  </div>
-  <footer>Notch for iOS.</footer>
-</main>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- ===================================================== hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-say">
+          <h1 class="h1" data-rise>Today’s session is already written.</h1>
+          <p class="lede" data-rise>Notch decides every weight, every rep and every set from what you actually lifted last time — and every rule it follows traces back to a paper with a name on it. Free, no account, nothing leaves your phone.</p>
+          <div class="hero-cta" data-rise>
+            <a class="btn btn--lg" href="https://apps.apple.com/app/notch-hypertrophy-tracker/id6836153784">Download on the App&nbsp;Store</a>
+            <a class="btn btn--lg btn--ghost" href="#evidence">See the evidence</a>
+          </div>
+          <p class="hero-note" data-rise>iPhone, iPhone&nbsp;Duo and Apple&nbsp;Watch · iOS&nbsp;26 · No subscription</p>
+        </div>
+
+        <div class="fan" aria-hidden="true">
+          <i class="glow"></i>
+          <div class="phone phone--l">
+            <div class="screen">
+              <picture>
+                <source type="image/avif" srcset="assets/img/screen-fuel-480.avif 480w, assets/img/screen-fuel-960.avif 960w" sizes="(max-width: 920px) 150px, 244px">
+                <img src="assets/img/screen-fuel-960.webp" srcset="assets/img/screen-fuel-480.webp 480w, assets/img/screen-fuel-960.webp 960w" sizes="(max-width: 920px) 150px, 244px" width="1320" height="2868" alt="" decoding="async">
+              </picture>
+            </div>
+            <i class="island"></i>
+          </div>
+          <div class="phone phone--mid">
+            <div class="screen">
+              <picture>
+                <source type="image/avif" srcset="assets/img/screen-plan-480.avif 480w, assets/img/screen-plan-960.avif 960w" sizes="(max-width: 920px) 190px, 310px">
+                <img src="assets/img/screen-plan-960.webp" srcset="assets/img/screen-plan-480.webp 480w, assets/img/screen-plan-960.webp 960w" sizes="(max-width: 920px) 190px, 310px" width="1320" height="2868" alt="The Train tab: today’s session, already written" fetchpriority="high" decoding="async">
+              </picture>
+            </div>
+            <i class="island"></i>
+          </div>
+          <!-- The Duo shut: the 5.4-inch cover screen, punch hole top right. -->
+          <div class="duo--shut">
+            <div class="screen">
+              <picture>
+                <source type="image/avif" srcset="assets/img/screen-duocover-480.avif 480w, assets/img/screen-duocover-960.avif 960w" sizes="(max-width: 920px) 150px, 236px">
+                <img src="assets/img/screen-duocover-960.webp" srcset="assets/img/screen-duocover-480.webp 480w, assets/img/screen-duocover-960.webp 960w" sizes="(max-width: 920px) 150px, 236px" width="1398" height="2034" alt="Notch on the iPhone Duo's cover screen" decoding="async">
+              </picture>
+              <i class="hole"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <ul class="proof" data-stagger>
+          <li><b>10</b><span>peer-reviewed papers, each wired to a decision the app makes — with the PubMed link inside the app</span></li>
+          <li><b>2</b><span>taps to log a set, on the phone or the watch. Weight, reps and RIR arrive filled in</span></li>
+          <li><b>0</b><span>accounts, subscriptions, ads and analytics. There is nowhere to sign up to</span></li>
+          <li><b>28<i>d</i></b><span>of your food against your scale, which is how it knows what you actually burn</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================== 01 evidence -->
+    <section class="sec sec--band" id="evidence">
+      <div class="wrap">
+        <div class="head head--split">
+          <p class="key" data-rise><b>01</b> The evidence</p>
+          <h2 class="h2" data-rise>Every number in Notch<br>traces back to a paper.</h2>
+          <p class="lede" data-rise>Notch does not have opinions about training. It has citations — ten of them, each wired to a specific decision the app makes. They are in the app too, under the setting each one drives, with the PubMed link. If a claim can’t be traced, it doesn’t ship.</p>
+        </div>
+
+        <!-- The curve the volume dial is drawn from. It is the shape of the finding, not a
+             decoration: it rises the whole way, and it flattens. -->
+        <figure class="curve-fig" data-rise>
+          <figcaption class="curve-top">
+            <h3>Weekly sets against muscle growth</h3>
+            <span>Pelland et&nbsp;al. 2026 · 67 studies · 2,058 participants</span>
+          </figcaption>
+          <svg class="curve-svg" viewBox="0 0 720 268" role="img" aria-label="Muscle growth rises with weekly sets and flattens: the gain from the twentieth set is much smaller than the gain from the fourth.">
+            <g class="curve-grid">
+              <line x1="60" y1="215" x2="700" y2="215"/>
+              <line x1="144" y1="36" x2="144" y2="215"/>
+              <line x1="270" y1="36" x2="270" y2="215"/>
+              <line x1="480" y1="36" x2="480" y2="215"/>
+            </g>
+            <path class="curve-fill" d="M60,215 L60,215L70,205.8L81,197.1L92,188.9L102,181.1L112,173.8L123,166.8L134,160.2L144,154L154,148.1L165,142.5L176,137.3L186,132.3L196,127.6L207,123.1L218,118.9L228,114.9L238,111.1L249,107.5L260,104.2L270,101L280,97.9L291,95.1L302,92.4L312,89.8L322,87.4L333,85.1L344,82.9L354,80.9L364,78.9L375,77.1L386,75.4L396,73.7L406,72.2L417,70.7L428,69.3L438,68L448,66.8L459,65.6L470,64.5L480,63.4L490,62.4L501,61.5L512,60.6L522,59.8L532,59L543,58.2L554,57.5L564,56.8L574,56.2L585,55.6L596,55L606,54.5L616,53.9L627,53.5L638,53L648,52.6L658,52.2L669,51.8L680,51.4L690,51.1 L690,215 Z"/>
+            <path class="curve-line" d="M60,215L70,205.8L81,197.1L92,188.9L102,181.1L112,173.8L123,166.8L134,160.2L144,154L154,148.1L165,142.5L176,137.3L186,132.3L196,127.6L207,123.1L218,118.9L228,114.9L238,111.1L249,107.5L260,104.2L270,101L280,97.9L291,95.1L302,92.4L312,89.8L322,87.4L333,85.1L344,82.9L354,80.9L364,78.9L375,77.1L386,75.4L396,73.7L406,72.2L417,70.7L428,69.3L438,68L448,66.8L459,65.6L470,64.5L480,63.4L490,62.4L501,61.5L512,60.6L522,59.8L532,59L543,58.2L554,57.5L564,56.8L574,56.2L585,55.6L596,55L606,54.5L616,53.9L627,53.5L638,53L648,52.6L658,52.2L669,51.8L680,51.4L690,51.1"/>
+            <circle class="curve-tick" cx="144" cy="154" r="4"/>
+            <circle class="curve-tick" cx="270" cy="101" r="4"/>
+            <circle class="curve-tick" cx="480" cy="63.4" r="4"/>
+            <text class="curve-ax" x="60"  y="234">0</text>
+            <text class="curve-ax" x="144" y="234" text-anchor="middle">4</text>
+            <text class="curve-ax" x="270" y="234" text-anchor="middle">10</text>
+            <text class="curve-ax" x="480" y="234" text-anchor="middle">20</text>
+            <text class="curve-ax" x="690" y="234" text-anchor="end">30 sets a week</text>
+            <text class="curve-lab" x="102" y="258" text-anchor="middle">Minimal</text>
+            <text class="curve-lab" x="207" y="258" text-anchor="middle">Developing</text>
+            <text class="curve-lab" x="375" y="258" text-anchor="middle">Productive</text>
+            <text class="curve-lab" x="585" y="258" text-anchor="middle">High</text>
+          </svg>
+          <p class="curve-note"><b>There is no set count at which growth switches off.</b> The curve keeps rising — the probability that more volume helps came out at 100% — but each new set is worth less than the one before it, and fatigue is the bill you pay for the difference. The bands are Notch’s plain-English reading of that curve, not the paper’s finding.</p>
+        </figure>
+
+        <ul class="papers" data-stagger>
+          <li><a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/41343037/" rel="noopener">
+            <p class="paper-cite">Pelland et&nbsp;al. <i>Sports Medicine · 2026</i></p>
+            <h3>More sets kept helping. Each one helped less.</h3>
+            <p>Across 67 studies, size and strength both rose with weekly sets, with diminishing returns. Counting a set as 1.0 for the muscle it targets and 0.5 for muscles worked indirectly predicted results better than any other method.</p>
+            <p class="did"><b>Notch:</b> counts your weekly volume fractionally, per muscle — a bench press gives your chest 1.0 sets and your triceps 0.5.</p>
+            <p class="paper-id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5h5v5"/><path d="M18.5 5.5 10 14"/><path d="M18 14.5v3a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/></svg>PMID 41343037</p>
+          </a></li>
+
+          <li><a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/38970765/" rel="noopener">
+            <p class="paper-cite">Robinson et&nbsp;al. <i>Sports Medicine · 2024</i></p>
+            <h3>Closer to failure grew more muscle. Strength didn’t care.</h3>
+            <p>Hypertrophy increased as sets were taken nearer to failure — fewer reps in reserve, more growth. Strength gains were similar across a wide range of RIR, with no meaningful relationship.</p>
+            <p class="did"><b>Notch:</b> asks for your RIR on every set and uses it to decide when to progress — closer to failure on isolation work, reps left in the tank on heavy compounds.</p>
+            <p class="paper-id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5h5v5"/><path d="M18.5 5.5 10 14"/><path d="M18 14.5v3a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/></svg>PMID 38970765</p>
+          </a></li>
+
+          <li><a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/33433148/" rel="noopener">
+            <p class="paper-cite">Lopez et&nbsp;al. <i>Med&nbsp;&amp;&nbsp;Sci in Sports&nbsp;&amp;&nbsp;Exercise · 2021</i></p>
+            <h3>Heavy and light built the same muscle.</h3>
+            <p>Taken to failure, loads above 15 reps, 9–15 reps and 8 or fewer produced statistically indistinguishable growth. Strength was a different story: heavy and moderate clearly beat light.</p>
+            <p class="did"><b>Notch:</b> treats rep ranges as a tool, not a rule — grow in the range you can load safely, and stay heavy where the load genuinely matters.</p>
+            <p class="paper-id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5h5v5"/><path d="M18.5 5.5 10 14"/><path d="M18 14.5v3a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/></svg>PMID 33433148</p>
+          </a></li>
+
+          <li><a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/27102172/" rel="noopener">
+            <p class="paper-cite">Schoenfeld, Ogborn &amp; Krieger <i>Sports Medicine · 2016</i></p>
+            <h3>Twice a week beat once, with the volume held equal.</h3>
+            <p>Training a muscle twice a week produced greater growth than training it once, even when the total weekly sets were the same (effect size 0.49 against 0.30).</p>
+            <p class="did"><b>Notch:</b> flags any muscle you’ve trained only once in the last seven days and suggests splitting that volume across two sessions rather than adding more sets.</p>
+            <p class="paper-id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5h5v5"/><path d="M18.5 5.5 10 14"/><path d="M18 14.5v3a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/></svg>PMID 27102172</p>
+          </a></li>
+
+          <li><a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/26605807/" rel="noopener">
+            <p class="paper-cite">Schoenfeld et&nbsp;al. <i>J Strength &amp; Conditioning Research · 2016</i></p>
+            <h3>Three minutes’ rest beat one. For both.</h3>
+            <p>Trained men resting three minutes between sets gained more strength and more muscle thickness than those resting one. Short rest costs you reps on later sets, and those lost reps are lost volume.</p>
+            <p class="did"><b>Notch:</b> measures the gap between your sets and, when your reps fall away, tells you whether the rest was prescribed too short or you simply didn’t take it.</p>
+            <p class="paper-id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5h5v5"/><path d="M18.5 5.5 10 14"/><path d="M18 14.5v3a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/></svg>PMID 26605807</p>
+          </a></li>
+
+          <li><a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/35038063/" rel="noopener">
+            <p class="paper-cite">Hickmott et&nbsp;al. <i>Sports Medicine – Open · 2022</i></p>
+            <h3>Adjusting from what you did worked as well as percentages.</h3>
+            <p>Autoregulating load by perceived effort matched rigid percentage-based programming for strength — and for size, allowing more fatigue within a set beat cutting sets short.</p>
+            <p class="did"><b>Notch:</b> never runs your training off percentages of a one-rep max you tested months ago. It adjusts from last session, which is what autoregulation means in practice.</p>
+            <p class="paper-id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5h5v5"/><path d="M18.5 5.5 10 14"/><path d="M18 14.5v3a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/></svg>PMID 35038063</p>
+          </a></li>
+
+          <li><a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/28698222/" rel="noopener">
+            <p class="paper-cite">Morton et&nbsp;al. <i>British J of Sports Medicine · 2018</i></p>
+            <h3>Protein helped — up to about 1.6&nbsp;g/kg, and no further.</h3>
+            <p>Across 49 studies and 1,863 participants, extra protein improved lean mass and strength until total intake reached roughly 1.6&nbsp;g per kg of bodyweight a day. Beyond that it added nothing.</p>
+            <p class="did"><b>Notch:</b> sets your protein target at 1.6&nbsp;g/kg of the bodyweight Apple&nbsp;Health has on file, and will not tell you to eat more than the evidence supports.</p>
+            <p class="paper-id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5h5v5"/><path d="M18.5 5.5 10 14"/><path d="M18 14.5v3a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/></svg>PMID 28698222</p>
+          </a></li>
+
+          <li><a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/21558571/" rel="noopener">
+            <p class="paper-cite">Garthe et&nbsp;al. <i>Int J Sport Nutrition &amp; Exercise Metabolism · 2011</i></p>
+            <h3>Losing slowly gained lean mass. Losing fast lost it.</h3>
+            <p>Elite athletes cutting at about 0.7% of bodyweight a week added lean mass over the diet; those losing roughly twice as fast lost it. Both groups reached a similar bodyweight — only the composition differed.</p>
+            <p class="did"><b>Notch:</b> defaults a cut to 0.7% a week and warns you above 1%. When the scale says you’re dropping faster than planned, it tells you to eat more.</p>
+            <p class="paper-id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5h5v5"/><path d="M18.5 5.5 10 14"/><path d="M18 14.5v3a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/></svg>PMID 21558571</p>
+          </a></li>
+
+          <li><a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/25601394/" rel="noopener">
+            <p class="paper-cite">Schoenfeld, Ogborn &amp; Krieger <i>Sports Medicine · 2015</i></p>
+            <h3>Rep speed didn’t matter between half a second and eight.</h3>
+            <p>Growth was equivalent across that whole range of rep durations. Only deliberately very slow reps — over ten seconds — looked worse.</p>
+            <p class="did"><b>Notch:</b> has no tempo prescriptions and no 4-0-1-0 notation. Control the weight, don’t drop it, don’t crawl. That is the entire evidence-based instruction.</p>
+            <p class="paper-id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5h5v5"/><path d="M18.5 5.5 10 14"/><path d="M18 14.5v3a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/></svg>PMID 25601394</p>
+          </a></li>
+
+          <li><a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/24864135/" rel="noopener">
+            <p class="paper-cite">Helms, Aragon &amp; Fitschen <i>J Int Society of Sports Nutrition · 2014</i></p>
+            <h3>In a deficit, protein needs go up.</h3>
+            <p>A review of the contest-preparation literature: losing 0.5–1% of bodyweight a week preserves lean mass best, and protein requirements rise well above what suffices at maintenance.</p>
+            <p class="did"><b>Notch:</b> sets the 0.3–1% range on a cut and raises your protein target from 1.6 to 2.2&nbsp;g per kg while you’re in a deficit.</p>
+            <p class="paper-id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5h5v5"/><path d="M18.5 5.5 10 14"/><path d="M18 14.5v3a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/></svg>PMID 24864135</p>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================== 02 the engine -->
+    <section class="sec" id="engine" data-seq>
+      <div class="wrap">
+        <div class="head head--split">
+          <p class="key" data-rise><b>02</b> The engine</p>
+          <h2 class="h2" data-rise>It writes the session.<br>You just turn up.</h2>
+          <p class="lede" data-rise>Double progression with RIR autoregulation, run over your own history. Hold the load until you own the top of the rep range at the effort asked for, then add the smallest step your equipment allows and drop back to the bottom. No percentages of a one-rep max you tested in March.</p>
+        </div>
+
+        <div class="seq">
+          <ol class="steps">
+            <li class="step is-on">
+              <h3 class="h3">It knows before you do</h3>
+              <p>Open the app and the next session is already named, costed and counted: <b>8 exercises · 27 sets · ~73 min</b>, with <b>4 lifts ready for more load</b>. The dot calendar fills by how hard each session actually was — your sets, weighted by how close to failure you took them.</p>
+            </li>
+            <li class="step">
+              <h3 class="h3">Every lift gets a decision and a reason</h3>
+              <p>Each exercise arrives with a target and a chip in plain words — <b>85&nbsp;kg, more reps set by set</b> — sitting above what you did last time: <b>4 days ago: 8×85&nbsp;kg · 8×85&nbsp;kg · 8×85&nbsp;kg</b>. Tap <b>Why?</b> and it tells you, in a sentence, what it read and what it decided.</p>
+            </li>
+            <li class="step">
+              <h3 class="h3">Two taps a set, then it listens</h3>
+              <p>Weight, reps and reps-in-reserve arrive filled in. Tick the set and the row turns teal; an arrow stays on whatever moved — reps on one lift, load on the next. Change a number and the engine hears it. The rest clock starts itself, runs on the Lock&nbsp;Screen and in the Dynamic&nbsp;Island, and sounds whether or not the phone is on silent.</p>
+            </li>
+          </ol>
+
+          <div class="seq-stick">
+            <div class="phone">
+              <i class="glow"></i>
+              <div class="screen">
+                <img class="is-on" src="assets/img/screen-train-960.webp" width="1320" height="2868" alt="The Train tab: Friday 4 December, your next session, and the dot calendar" loading="lazy" decoding="async">
+                <img src="assets/img/screen-plan-960.webp" width="1320" height="2868" alt="Today’s plan: Bench Press, 3 sets, 5–8 reps at 2 RIR, with the reason beside it" loading="lazy" decoding="async">
+                <img data-own-island src="assets/img/screen-log-960.webp" width="1320" height="2868" alt="A live session: rows pre-filled, ticked sets turned teal, with the rest timer live in the Dynamic Island" loading="lazy" decoding="async">
+              </div>
+              <i class="island"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- The one rule the engine is not allowed to break. -->
+        <div class="vow" data-rise>
+          <q>It will never ask you for <b>less work</b> than last time. Or for <b>the same</b>.</q>
+          <p>Progressive overload isn’t a slogan here, it’s an invariant with a test around it. Every prescription the engine produces is checked against the session before it: more reps, more load, or more sets — and when none of those is the right answer, it says so and tells you what to look at instead. A muscle already deep in the high band doesn’t get more sets; it gets <code>swap the movement</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 03 weight and food -->
+    <section class="sec sec--band" id="health">
+      <div class="wrap">
+        <div class="head head--split">
+          <p class="key" data-rise><b>03</b> Weight and food</p>
+          <h2 class="h2" data-rise>Two numbers<br>you never type.</h2>
+          <p class="lede" data-rise>Notch is not connected to your scale, and it has never heard of your food app. Both of them already write to <b>Apple&nbsp;Health</b>, and Health is the only thing Notch asks. That is the whole integration — which is why it works with whatever you happen to own.</p>
+        </div>
+
+        <!-- The wires are divs carrying a travelling band, staggered into a relay so the
+             diagram shows direction instead of asserting it. Every figure in a source box
+             is on one of the screenshots in this section. -->
+        <div class="flow" data-flow data-rise>
+          <ul class="flow-row">
+            <li class="node">
+              <b><svg class="node-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.6a8 8 0 1 1 16 0"/><path d="m12 17.6 4.4-5.8"/><circle cx="12" cy="17.6" r="1.1"/></svg>Your scale</b>
+              <p class="node-v">83.1<i>kg</i></p>
+              <svg class="node-spark" viewBox="0 0 104 24" preserveAspectRatio="none" aria-hidden="true"><polyline points="2,21 15,17.5 28,18.5 41,13 54,14 67,9 80,6.5 93,4 102,2.5" vector-effect="non-scaling-stroke"/></svg>
+              <span>Weight, body fat and lean mass, every morning</span>
+            </li>
+            <li class="node">
+              <b><svg class="node-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v5a2.6 2.6 0 0 0 5.2 0V3"/><path d="M8.6 10.6V21"/><path d="M17.4 3c1.6 0 2.6 1.6 2.6 3.6s-1 3.4-2.6 3.4-2.6-1.4-2.6-3.4S15.8 3 17.4 3Z"/><path d="M17.4 10V21"/></svg>Your food app</b>
+              <p class="node-v">136<i>g protein</i></p>
+              <p class="node-split" aria-hidden="true"><i style="--f: 22%"></i><i style="--f: 46%"></i><i style="--f: 32%"></i></p>
+              <span>Calories, protein, carbs and fat, every meal</span>
+            </li>
+          </ul>
+
+          <div class="wires" aria-hidden="true">
+            <i class="w-v" style="--x: 25%; --y: 0; --h: 50%; --d: 0s"></i>
+            <i class="w-v" style="--x: 75%; --y: 0; --h: 50%; --d: 0s"></i>
+            <i class="w-h w-h--a w-h--right" style="--d: .42s"></i>
+            <i class="w-h w-h--b w-h--left" style="--d: .42s"></i>
+            <i class="w-v" style="--x: 50%; --y: 50%; --h: 50%; --d: .84s"></i>
+          </div>
+
+          <p class="node node--hub"><b><svg class="node-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4C8.3 17.8 4 14.6 4 10.6A4.1 4.1 0 0 1 12 8.6a4.1 4.1 0 0 1 8 2c0 4-4.3 7.2-8 9.8Z"/></svg>Apple&nbsp;Health</b><span>On your iPhone, where both already land</span></p>
+
+          <div class="link">
+            <p class="leg leg--down"><span>Notch reads your weight and your food</span></p>
+            <p class="leg leg--up"><span>and writes back the session you just finished</span></p>
+          </div>
+
+          <p class="node node--end"><b><img class="node-mark" src="assets/img/icon-64.png" width="22" height="22" alt="" loading="lazy" decoding="async">Notch</b><span>Reads it. Sends it nowhere.</span></p>
+
+          <div class="wires wires--out" aria-hidden="true">
+            <i class="w-v" style="--x: 50%; --y: 0; --h: 50%; --d: 1.68s"></i>
+            <i class="w-h w-h--a w-h--left" style="--d: 2.1s"></i>
+            <i class="w-h w-h--b w-h--right" style="--d: 2.1s"></i>
+            <i class="w-v" style="--x: 25%; --y: 50%; --h: 50%; --d: 2.52s"></i>
+            <i class="w-v" style="--x: 75%; --y: 50%; --h: 50%; --d: 2.52s"></i>
+          </div>
+
+          <ul class="flow-row flow-row--out">
+            <li class="node node--out">
+              <b><svg class="node-i node-i--dim" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c3.1 0 5.6-2.3 5.6-5.2 0-4.2-5.6-6.6-4.6-11.3C9.1 6.4 6.4 9.6 6.4 13.2 6.4 17.4 8.9 21 12 21Z"/><path d="M12 21c1.5 0 2.7-1.2 2.7-2.7 0-2.2-2.7-3.2-2.2-5.7-1.7 1-3.2 2.5-3.2 4.5 0 2.3 1.2 3.9 2.7 3.9Z"/></svg>What you actually burn</b>
+              <span>The gap between what you ate and what the scale did, over 28&nbsp;days</span>
+            </li>
+            <li class="node node--out">
+              <b><svg class="node-i node-i--dim" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.8"/></svg>What to eat today</b>
+              <span>That number, plus or minus the rate you asked the phase for</span>
+            </li>
+          </ul>
+        </div>
+
+        <p class="fine" style="margin-top: 26px" data-rise>Withings, Renpho, Eufy, or the scale at the gym typed into Health yourself — Notch never sees the brand, only the number. MyFitnessPal writes calories and macros to Health for Premium subscribers; other food apps write them for nothing.</p>
+
+        <div class="payoff">
+          <div class="payoff-say" data-rise>
+            <h3 class="h2">What your body<br>actually burns.</h3>
+            <p class="big"><span data-count="2575">2,575</span><i>kcal a day</i></p>
+            <p class="lede">Not 10 × your weight. Not a formula with your height in it. Notch takes 28 days of what you ate against what the scale did, and solves for the only number that explains both. Today’s target is that figure plus the rate you asked for — <b>+229 kcal to gain 0.21&nbsp;kg a week</b> — and it moves when your body does.</p>
+            <p class="fine">Both figures are on the screen beside this, and both are read from Apple&nbsp;Health. Nothing here was typed into Notch.</p>
+          </div>
+          <div class="phone" data-rise>
+            <i class="glow" style="inset: 12% -12% -8%"></i>
+            <div class="screen">
+              <picture>
+                <source type="image/avif" srcset="assets/img/screen-fuel-480.avif 480w, assets/img/screen-fuel-960.avif 960w" sizes="(max-width: 920px) 200px, 292px">
+                <img src="assets/img/screen-fuel-960.webp" srcset="assets/img/screen-fuel-480.webp 480w, assets/img/screen-fuel-960.webp 960w" sizes="(max-width: 920px) 200px, 292px" width="1320" height="2868" alt="The Fuel tab: 2,575 kcal measured over 28 days, a surplus of 229 kcal, protein target hit" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <i class="island"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 04 partners -->
+    <section class="sec" id="partners">
+      <div class="wrap">
+        <div class="head head--split">
+          <p class="key" data-rise><b>04</b> Accountability</p>
+          <h2 class="h2" data-rise>Training someone<br>else can read.</h2>
+          <p class="lede" data-rise>The thing that actually gets people to the gym is somebody noticing when they don’t go. Notch does that with two or three people you choose — not a feed, not a leaderboard, and not strangers.</p>
+        </div>
+
+        <div class="annot" data-annot>
+          <div class="annot-fig">
+            <div class="phone">
+              <i class="glow"></i>
+              <div class="screen">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screen-partners-480.avif 480w, assets/img/screen-partners-960.avif 960w" sizes="(max-width: 1060px) 286px, 330px">
+                  <img src="assets/img/screen-partners-960.webp" srcset="assets/img/screen-partners-480.webp 480w, assets/img/screen-partners-960.webp 960w" sizes="(max-width: 1060px) 286px, 330px" width="1320" height="2868" alt="The Partners tab: two partners, a dot calendar reading 12 of the last 14 days, and their latest session set by set" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <i class="island"></i>
+            </div>
+            <ul class="calls">
+              <li class="call call--l" style="--y: .207; --d: 0"><b>People you chose</b>Invite by link, or by the address their iPhone signs into iCloud with. They have to accept — nothing joins a share behind someone’s back.</li>
+              <li class="call call--r" style="--y: .327; --d: 1"><b>Whether they turned up</b>A dot a day, fuller when the session was harder. <b style="display:inline">12 of the last 14 days · trained today</b> — and you can see that without asking.</li>
+              <li class="call call--l" style="--y: .392; --d: 2"><b>What they actually did</b>Not a step count and not a badge. The session, the date, the sets and the minutes it took.</li>
+              <li class="call call--r" style="--y: .499; --d: 3"><b>Down to the set</b><b style="display:inline">72.5&nbsp;kg × 9, 8, 8 · to failure.</b> The same detail you see in your own log, which is what makes it worth reading.</li>
+              <li class="call call--l" style="--y: .698; --d: 4"><b>Yours stays off until you say</b>Sharing is off by default, and off means off: nothing leaves the phone. Turn on <b style="display:inline">Share my training</b>, then invite someone.</li>
+            </ul>
+          </div>
+        </div>
+
+        <ul class="pair" data-stagger>
+          <li>
+            <h3>It runs on your iCloud, not our server</h3>
+            <p>Partners is built on CloudKit sharing. Your training goes to your own private iCloud database and a share is opened to the people you name. There is no Notch account, because there is no Notch server for one to live on — and a <b>Sharing status</b> page in the app lists exactly what is shared, with whom, and when it last synced.</p>
+          </li>
+          <li>
+            <h3>Deliberately not a social network</h3>
+            <p>No likes, no comments, no follower counts, no public profile, no suggested people, no streak you lose. One chronological feed of what the people you train with have been doing, newest first. Remove someone and their access ends; turn sharing off and the whole thing stops.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================== 05 the watch -->
+    <section class="sec sec--band" id="watch">
+      <div class="wrap wrist">
+        <div class="head" style="margin-bottom: 0">
+          <p class="key" data-rise><b>05</b> On the wrist</p>
+          <h2 class="h2" data-rise>One tap a set.<br>The phone stays in the bag.</h2>
+          <p class="lede" data-rise>The watch app isn’t a viewer — it runs the session. The same prescription, the same rest clock, the same log, written straight back to the phone.</p>
+          <ul class="tick" data-stagger>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></svg><span><b>Tick the set and move on.</b> The weight and reps are already the ones the engine asked for. Editing them is a phone job, on purpose — nobody should be fiddling with a crown between sets.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9.2V13l2.6 1.6"/><path d="M9.4 3h5.2"/></svg><span><b>Rest runs itself,</b> on the wrist and on the Lock Screen at the same time, and it sounds whether or not your phone is on silent.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5h4l2-5 3 10 2.5-5h5.5"/></svg><span><b>The workout is hosted on the watch,</b> so heart rate and calories land in Apple&nbsp;Health as a real strength workout — not a session the phone guessed at afterwards.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="4"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></svg><span><b>It works with the phone in your bag.</b> Out of range, the watch keeps the session and hands it over when the two meet again.</span></li>
+          </ul>
+        </div>
+        <div class="wrist-art" data-rise>
+          <div class="watch">
+            <i class="glow" style="inset: 10% -18% -14%"></i>
+            <div class="screen"><img src="assets/img/watch-set.webp" width="374" height="446" alt="The watch mid-set: the weight and reps already filled in, one control to tick it" loading="lazy" decoding="async"></div>
+          </div>
+          <!-- Not a screenshot: the rest screen, running. The lime field rises as the rest
+               is spent, a full-strength line rides its top edge, and the last ten seconds
+               turn the digits lime and kick them once each. Ticked at 4 Hz by v2.js, the
+               rate the watch redraws at. See .wface in v2.css. -->
+          <div class="watch watch--b">
+            <div class="screen wface" data-rest role="img" aria-label="The watch resting between sets, counting down">
+              <i class="wf-field"></i>
+              <span class="wf-time">14:41</span>
+              <span class="wf-key">Rest</span>
+              <span class="wf-hr"><svg class="wf-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.8C4.6 15.2 3 12.4 3 9.8 3 7.1 5.1 5.2 7.5 5.2c1.7 0 3.4.9 4.5 2.5 1.1-1.6 2.8-2.5 4.5-2.5 2.4 0 4.5 1.9 4.5 4.6 0 2.6-1.6 5.4-9 11Z"/></svg>62</span>
+              <strong class="wf-count"><span class="wf-d"><i class="now">1</i><i class="was"></i></span><span class="wf-colon">:</span><span class="wf-d"><i class="now">1</i><i class="was"></i></span><span class="wf-d"><i class="now">3</i><i class="was"></i></span></strong>
+              <span class="wf-next">next&nbsp; 82.5&nbsp;kg × 8</span>
+              <span class="wf-skip">Skip</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== privacy -->
+    <section class="sec" id="private">
+      <div class="wrap">
+        <div class="head head--split">
+          <p class="key" data-rise><b>06</b> Private by construction</p>
+          <h2 class="h2" data-rise>There is nowhere<br>to sign up to.</h2>
+          <p class="lede" data-rise>Not a policy, an architecture. Notch has no server, so there is no account, no login, no password reset and no breach to be in. Your training lives in your own iCloud, which Apple holds and we cannot read.</p>
+        </div>
+        <ul class="claims" data-stagger>
+          <li>
+            <p class="claim-h"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20.5c0-3.7 3.1-5.8 7-5.8s7 2.1 7 5.8"/><path d="M3.6 3.6 20.4 20.4"/></svg>No account</p>
+            <p>Nothing to sign up for, because there is nowhere to sign up to. Install it and start. Your data syncs between your own devices through your own iCloud.</p>
+          </li>
+          <li>
+            <p class="claim-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 12c3-4.8 5.9-7.2 8.8-7.2s5.8 2.4 8.8 7.2c-3 4.8-5.9 7.2-8.8 7.2S6.2 16.8 3.2 12Z"/><path d="M3.6 3.6 20.4 20.4"/></svg>No ads, no tracking</p>
+            <p>No analytics SDK, no advertising identifier, no crash reporter that ships your session history off the device. Free with nothing to buy, because there is nothing being sold.</p>
+          </li>
+          <li>
+            <p class="claim-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 4.5 6.8v5.3c0 4.4 3.1 7.6 7.5 9 4.4-1.4 7.5-4.6 7.5-9V6.8Z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>Health is read, never relayed</p>
+            <p>Notch asks Health for your weight and your food, and writes back the session you just finished. It does not forward either anywhere, because there is nowhere to forward them to.</p>
+          </li>
+          <li>
+            <p class="claim-h"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.4" r="3.2"/><path d="M2.8 20c0-3.3 2.8-5.2 6.2-5.2s6.2 1.9 6.2 5.2"/><path d="M17 5.5h5M19.5 3v5"/></svg>Partners is opt-in</p>
+            <p>Sharing starts off. You turn it on, you name who sees it, they accept, and you can end it at any time. A Sharing status page in the app says exactly what is happening.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================== every screen -->
+    <section class="sec sec--band" id="screens">
+      <div class="wrap">
+        <div class="head">
+          <p class="key" data-rise><b>07</b> Every screen</p>
+          <h2 class="h2" data-rise>The whole app, in ten screens.</h2>
+          <p class="lede" data-rise>Nothing is behind a paywall, because there isn’t one. This is all of it.</p>
+        </div>
+      </div>
+      <div class="rail" data-rail>
+          <figure class="card">
+            <div class="phone">
+              <div class="screen">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screen-plan-480.avif 480w, assets/img/screen-plan-960.avif 960w" sizes="(max-width: 920px) 168px, 228px">
+                  <img src="assets/img/screen-plan-960.webp" srcset="assets/img/screen-plan-480.webp 480w, assets/img/screen-plan-960.webp 960w" sizes="(max-width: 920px) 168px, 228px" width="1320" height="2868" alt="Today’s plan" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <i class="island"></i>
+            </div>
+            <figcaption><b>Today’s plan</b><span>Every lift, its target, and the reason beside it</span></figcaption>
+          </figure>
+          <figure class="card card--duo">
+            <div class="duo">
+              <div class="leaf leaf--a">
+                <div class="screen">
+                  <picture>
+                    <source type="image/avif" srcset="assets/img/screen-duo-640.avif 640w, assets/img/screen-duo-1280.avif 1280w" sizes="(max-width: 920px) 282px, 376px">
+                    <img src="assets/img/screen-duo-1280.webp" srcset="assets/img/screen-duo-640.webp 640w, assets/img/screen-duo-1280.webp 1280w" sizes="(max-width: 920px) 282px, 376px" width="2007" height="2853" alt="A partner’s full history on the iPhone Duo’s inner screen" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </div>
+              <div class="leaf leaf--b">
+                <div class="screen">
+                  <picture>
+                    <source type="image/avif" srcset="assets/img/screen-duo-640.avif 640w, assets/img/screen-duo-1280.avif 1280w" sizes="(max-width: 920px) 282px, 376px">
+                    <img src="assets/img/screen-duo-1280.webp" srcset="assets/img/screen-duo-640.webp 640w, assets/img/screen-duo-1280.webp 1280w" sizes="(max-width: 920px) 282px, 376px" width="2007" height="2853" alt="" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </div>
+            </div>
+            <figcaption><b>Opened out</b><span>Opened out, the 7.6-inch inner screen gets a second column — not a stretched phone layout</span></figcaption>
+          </figure>
+          <figure class="card">
+            <div class="phone phone--own-island">
+              <div class="screen">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screen-log-480.avif 480w, assets/img/screen-log-960.avif 960w" sizes="(max-width: 920px) 168px, 228px">
+                  <img src="assets/img/screen-log-960.webp" srcset="assets/img/screen-log-480.webp 480w, assets/img/screen-log-960.webp 960w" sizes="(max-width: 920px) 168px, 228px" width="1320" height="2868" alt="In the session" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <i class="island"></i>
+            </div>
+            <figcaption><b>In the session</b><span>Pre-filled rows, two taps a set, rest that keeps itself</span></figcaption>
+          </figure>
+          <figure class="card">
+            <div class="phone">
+              <div class="screen">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screen-train-480.avif 480w, assets/img/screen-train-960.avif 960w" sizes="(max-width: 920px) 168px, 228px">
+                  <img src="assets/img/screen-train-960.webp" srcset="assets/img/screen-train-480.webp 480w, assets/img/screen-train-960.webp 960w" sizes="(max-width: 920px) 168px, 228px" width="1320" height="2868" alt="The week" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <i class="island"></i>
+            </div>
+            <figcaption><b>The week</b><span>A dot a day, filled by how hard the session was</span></figcaption>
+          </figure>
+          <figure class="card">
+            <div class="phone">
+              <div class="screen">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screen-fuel-480.avif 480w, assets/img/screen-fuel-960.avif 960w" sizes="(max-width: 920px) 168px, 228px">
+                  <img src="assets/img/screen-fuel-960.webp" srcset="assets/img/screen-fuel-480.webp 480w, assets/img/screen-fuel-960.webp 960w" sizes="(max-width: 920px) 168px, 228px" width="1320" height="2868" alt="Fuel" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <i class="island"></i>
+            </div>
+            <figcaption><b>Fuel</b><span>What you burn, measured — and what to eat today</span></figcaption>
+          </figure>
+          <figure class="card">
+            <div class="phone">
+              <div class="screen">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screen-body-480.avif 480w, assets/img/screen-body-960.avif 960w" sizes="(max-width: 920px) 168px, 228px">
+                  <img src="assets/img/screen-body-960.webp" srcset="assets/img/screen-body-480.webp 480w, assets/img/screen-body-960.webp 960w" sizes="(max-width: 920px) 168px, 228px" width="1320" height="2868" alt="Body" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <i class="island"></i>
+            </div>
+            <figcaption><b>Body</b><span>Weight and composition, straight from your scale</span></figcaption>
+          </figure>
+          <figure class="card">
+            <div class="phone">
+              <div class="screen">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screen-measure-480.avif 480w, assets/img/screen-measure-960.avif 960w" sizes="(max-width: 920px) 168px, 228px">
+                  <img src="assets/img/screen-measure-960.webp" srcset="assets/img/screen-measure-480.webp 480w, assets/img/screen-measure-960.webp 960w" sizes="(max-width: 920px) 168px, 228px" width="1320" height="2868" alt="Measurements" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <i class="island"></i>
+            </div>
+            <figcaption><b>Measurements</b><span>Arms, chest, waist and thighs, tracked over months</span></figcaption>
+          </figure>
+          <figure class="card">
+            <div class="phone">
+              <div class="screen">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screen-programs-480.avif 480w, assets/img/screen-programs-960.avif 960w" sizes="(max-width: 920px) 168px, 228px">
+                  <img src="assets/img/screen-programs-960.webp" srcset="assets/img/screen-programs-480.webp 480w, assets/img/screen-programs-960.webp 960w" sizes="(max-width: 920px) 168px, 228px" width="1320" height="2868" alt="Programs" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <i class="island"></i>
+            </div>
+            <figcaption><b>Programs</b><span>Build a split, or take one and make it yours</span></figcaption>
+          </figure>
+          <figure class="card">
+            <div class="phone">
+              <div class="screen">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screen-photos-480.avif 480w, assets/img/screen-photos-960.avif 960w" sizes="(max-width: 920px) 168px, 228px">
+                  <img src="assets/img/screen-photos-960.webp" srcset="assets/img/screen-photos-480.webp 480w, assets/img/screen-photos-960.webp 960w" sizes="(max-width: 920px) 168px, 228px" width="1320" height="2868" alt="Progress photos" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <i class="island"></i>
+            </div>
+            <figcaption><b>Progress photos</b><span>The same pose, months apart, side by side</span></figcaption>
+          </figure>
+          <figure class="card">
+            <div class="phone">
+              <div class="screen">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/screen-partners-480.avif 480w, assets/img/screen-partners-960.avif 960w" sizes="(max-width: 920px) 168px, 228px">
+                  <img src="assets/img/screen-partners-960.webp" srcset="assets/img/screen-partners-480.webp 480w, assets/img/screen-partners-960.webp 960w" sizes="(max-width: 920px) 168px, 228px" width="1320" height="2868" alt="Partners" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <i class="island"></i>
+            </div>
+            <figcaption><b>Partners</b><span>What the people you train with have been doing</span></figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================== close -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="close" data-rise>
+          <i class="glow" aria-hidden="true"></i>
+          <img class="icon" src="assets/img/icon-192.png" width="76" height="76" alt="" loading="lazy" decoding="async">
+          <h2 class="h2">Turn up. It has already<br>done the thinking.</h2>
+          <p>Free on the App&nbsp;Store for iPhone and Apple&nbsp;Watch. No account, no subscription, no trial that ends.</p>
+          <a class="btn btn--lg" href="https://apps.apple.com/app/notch-hypertrophy-tracker/id6836153784">Download on the App&nbsp;Store</a>
+          <small>Requires iOS 26 and watchOS 11 or later</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <a class="mark" href="#top"><img src="assets/img/icon-64.png" width="25" height="25" alt=""><span>Notch</span></a>
+      <nav>
+        <a href="#evidence">Evidence</a>
+        <a href="#engine">The engine</a>
+        <a href="#partners">Partners</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+        <a href="https://apps.apple.com/app/notch-hypertrophy-tracker/id6836153784">App&nbsp;Store</a>
+      </nav>
+      <small>Notch is a training tool, not medical advice. The research named on this page is linked to PubMed so you can read it yourself; how it is applied here is the app’s interpretation, not the authors’. © 2026</small>
+    </div>
+  </footer>
 </body>
 </html>
