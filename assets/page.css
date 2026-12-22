@@ -67,6 +67,7 @@ h2 {
   margin: clamp(40px, 5vw, 60px) 0 16px; padding-top: 18px; border-top: 1px solid var(--line-2);
   font-size: clamp(21px, 2.4vw, 26px); line-height: 1.15; font-weight: 600; letter-spacing: -.024em;
 }
+header + h2 { margin-top: 0; border-top: 0; padding-top: clamp(28px, 4vw, 40px); }   /* the header has already drawn the rule */
 h3 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 p { margin: 0 0 16px; }
 ul, ol { margin: 0 0 16px; padding-left: 1.15em; }

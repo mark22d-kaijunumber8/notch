@@ -32,7 +32,7 @@
   --ink-3:     #78837f;
 
   --teal:      #2d7d72;   /* deep enough to read as text on the page */
-  --teal-soft: #5fa39d;   /* the app's own pill */
+  --teal-soft: #5fa39d;   /* the app's accent. NOT its rest pill — see .rb-body */
   --teal-wash: #e4efec;
   --on-dark:   #7fd4c6;   /* the same teal, lifted to carry on a near-black panel */
   --wire:      rgba(18, 34, 30, .2);
@@ -163,13 +163,16 @@ b, strong { font-weight: 600; }
 .bar.is-stuck { border-bottom-color: var(--hair); }
 .mark { display: flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: -.02em; font-size: 17px; }
 .mark img { width: 25px; height: 25px; border-radius: 7px; }
+/* Two words: without this a phone-width bar breaks the name, and the button, over lines. */
+.mark span, .bar .btn { white-space: nowrap; }
+.bar .btn { gap: .28em; }
 .bar nav { margin-left: auto; display: flex; align-items: center; gap: clamp(14px, 1.8vw, 26px); }
 /* :not(.btn) is load-bearing. `.bar nav a` is (0,1,1) and `.btn` is (0,1,0), so without it
    the nav wins and the button's label is drawn in --ink-2 on an --ink pill: grey on near
    black, about 1.6:1. Lun spotted it as "this button is a bit off". */
 .bar nav a:not(.btn) { font-size: 14.5px; color: var(--ink-2); }
 .bar nav a:not(.btn):hover { color: var(--ink); }
-@media (max-width: 620px) { .bar nav a.opt { display: none; } }
+@media (max-width: 620px) { .bar nav .opt { display: none; } }
 
 /* How far down the page you are — the one piece of chrome that reports state. */
 .bar-p {
@@ -236,6 +239,116 @@ b, strong { font-weight: 600; }
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .34);
 }
 .phone .screen img { width: 100%; height: 100%; object-fit: cover; }
+/* ---------------------------------------------------------- the live rest bar
+ * The hero's middle phone is a capture with one drawn element on top of it: the rest
+ * capsule, which drains as a tide and so cannot be told by a still.
+ *
+ * Every number here is RestPillBar's own geometry rather than anything measured off the
+ * image — 310pt of capsule capped from a 440pt screen, 72pt tall, 11pt of inset to each
+ * 50pt disc, 6pt of padding over the 34pt home indicator. `--pt` is one of those points
+ * in the drawn phone's own pixels, so the bar lands on the captured one at any size.
+ *
+ * The foreground is composed twice, once in the inks that suit the glass and once in the
+ * inks that suit the accent, and the second copy is masked to exactly the filled region.
+ * That is RestPillBar's arrangement and it is there for a measured reason: pick one ink
+ * per element and swap it at a threshold, and for the second or two the edge spends
+ * crossing a disc, half of it is the colour of what sits behind it and simply vanishes.
+ */
+.rbar {
+  --pt: calc(var(--sw) / 440);
+  position: absolute; z-index: 2; overflow: hidden; font-style: normal;
+  left: 14.7727%; width: 70.4545%;        /* 65pt .. 375pt */
+  top: 88.2845%; height: 7.5314%;         /* 844pt .. 916pt */
+  border-radius: 999px;
+  /* Liquid Glass where the system has it: the dry part of the pill is a lens over the
+     set rows, not a painted panel. A backdrop blur is the honest stand-in. */
+  background: rgba(248, 249, 248, .66);
+  backdrop-filter: blur(calc(var(--pt) * 7)) saturate(1.3);
+  -webkit-backdrop-filter: blur(calc(var(--pt) * 7)) saturate(1.3);
+  box-shadow: 0 calc(var(--pt) * 2) calc(var(--pt) * 9) rgba(18, 34, 30, .14);
+}
+.rb-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The capsule's water is the watch's #A8D6CE since 10 Dec 2026, not the Teal theme's
+   #5FA39D — `tideHex` on the theme, and the one thing on a Teal page paler than the
+   accent. Lun was shown both colours on both devices pinned to the same frame and chose
+   to bring the phone to the watch. These are no longer sampled: they are the app's own
+   mixes off that hex, so a change there is arithmetic here rather than a new screenshot.
+   The discs do NOT move with it — they keep the accent, because dark furniture on a pale
+   liquid reads better than mid furniture. Measured on the real pill: #a9d5ce. */
+.rb-body { fill: #a8d6ce; }                        /* odPillWater */
+.rb-back { fill: #8aafa9; fill-opacity: .92; }     /* odPillWater 18% into black */
+.rb-halo { fill: none; stroke: #e1f1ee; stroke-opacity: .55; }  /* TideInk.light, 65% to white */
+
+.rbar > .rb-disc, .rbar > .rb-time, .rb-ink > * { position: absolute; }
+.rb-disc { top: 50%; translate: 0 -50%; width: calc(var(--pt) * 50); height: calc(var(--pt) * 50);
+           border-radius: 50%; background: #e4e6e5; }
+.rb-disc--x { left: calc(var(--pt) * 11); }
+.rb-disc--go { right: calc(var(--pt) * 11); }
+/* The two glyphs, drawn rather than set: at this size a font would be hinted into mush. */
+.rb-disc::before, .rb-disc::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: calc(var(--pt) * 17); height: calc(var(--pt) * 2.6);
+  border-radius: 999px; background: #2e3a37;
+}
+.rb-disc--x::before { translate: -50% -50%; rotate: 45deg; }
+.rb-disc--x::after  { translate: -50% -50%; rotate: -45deg; }
+/* The chevron is one corner of a square, not two crossed bars: two bars want their
+   shared endpoint stated twice and drift into an x the moment either rotation moves. */
+.rb-disc--go::before {
+  width: calc(var(--pt) * 13); height: calc(var(--pt) * 13); background: none; border-radius: 0;
+  border-top: calc(var(--pt) * 2.6) solid #2e3a37; border-right: calc(var(--pt) * 2.6) solid #2e3a37;
+  translate: -62% -50%; rotate: 45deg;
+}
+.rb-disc--go::after { content: none; }
+.rb-time {
+  left: 0; right: 0; top: 50%; translate: 0 -50%; text-align: center;
+  font-family: ui-rounded, "SF Pro Rounded", var(--text);
+  font-size: calc(var(--pt) * 42); font-weight: 600; line-height: 1;
+  letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: #26302d;
+}
+/* The accent copy. Clipped to the liquid by v2.js. */
+.rb-ink { position: absolute; inset: 0; display: block; }
+.rb-ink .rb-disc { background: #2e5350; }
+.rb-ink .rb-disc::before, .rb-ink .rb-disc::after { background: #fff; }
+.rb-ink .rb-disc--go::before { background: none; border-top-color: #fff; border-right-color: #fff; }
+.rb-ink .rb-time { color: #14201e; }
+
+/* ---------------------------------------------------- the rest bar, in Volt
+ * The capsule is drawn, not captured, so a Volt screenshot underneath it would
+ * leave a teal pill sitting on a black phone. Every value here was sampled off a
+ * real Volt pill mid-drain (1:36 of 3:00, iPhone 17 Pro Max) rather than derived,
+ * except the two that are arithmetic on the app's own mixes and are marked so.
+ *
+ * Order matters: the on-accent inks must come after the dry ones, or the dry rule
+ * — equal specificity, later in the file — repaints the discs the liquid covers. */
+.is-volt .rbar {
+  background: rgba(37, 37, 37, .66);
+  box-shadow: 0 calc(var(--pt) * 2) calc(var(--pt) * 9) rgba(0, 0, 0, .5);
+}
+.is-volt .rb-body { fill: #c7f448; }                       /* measured */
+.is-volt .rb-back { fill: #a3c83b; }                       /* the same, 18% into black */
+.is-volt .rb-halo { stroke: #ebfbbf; }                     /* the same, 65% to white */
+.is-volt .g-haze stop { stop-color: #c7f448; }
+/* Dry: the lens is dark here, so the furniture flips — grey discs, light glyphs. */
+.is-volt .rb-disc { background: #414141; }
+/* Only the X. The chevron is a transparent box with two coloured borders, so giving it
+   a background fills it in and it draws as a solid diamond — which is exactly what
+   shipped. The Teal rules above get away with the broad selector because their
+   `background: none` reset follows it at equal specificity; these are a class heavier
+   and would override that reset, so they name the two glyphs separately instead. */
+.is-volt .rb-disc--x::before, .is-volt .rb-disc--x::after { background: #e6e6e9; }
+.is-volt .rb-disc--go::before {
+  background: none; border-top-color: #e6e6e9; border-right-color: #e6e6e9;
+}
+.is-volt .rb-time { color: #e6e6e9; }
+/* Wet: a lime so bright the ink goes dark again, exactly as on Teal. */
+.is-volt .rb-ink .rb-disc { background: #324109; }
+.is-volt .rb-ink .rb-disc--x::before, .is-volt .rb-ink .rb-disc--x::after { background: #fff; }
+.is-volt .rb-ink .rb-disc--go::before {
+  background: none; border-top-color: #fff; border-right-color: #fff;
+}
+.is-volt .rb-ink .rb-time { color: #14201e; }
+
 .phone .island {
   position: absolute; z-index: 2; left: 50%; translate: -50% 0;
   top: calc(var(--bz) + var(--sw) * .0318);
@@ -452,18 +565,37 @@ b, strong { font-weight: 600; }
 /* ---------------------------------------------------------- the live rest screen
  * The second watch is not a screenshot. It runs the rest the way the watch runs it.
  *
- * A lime field RISES from the bottom as the rest is spent — it never drains, because the
+ * A teal tide RISES from the bottom as the rest is spent — it never drains, because the
  * screen should be at its loudest in the few seconds that mean go, not for the whole two
- * minutes you are meant to be resting through. A full-strength line rides its top edge:
- * the line is the part that reads as *travelling*, where a region on its own only reads as
- * growing. The Skip card is solid, not a 7% white, so the line passes behind the button
- * rather than cutting it in half. Over the last ten seconds the digits turn lime and take
- * a kick and a settle on each one, and the heart beats at the rate it is showing.
- * v2.js ticks it at 4 Hz, which is the rate the watch itself redraws at.
+ * minutes you are meant to be resting through. This is RestFace.solid, the face the watch
+ * now wears by default: the accent is at full strength, and everything below the surface
+ * is drawn a second time in black. The watch draws its content twice for a measured
+ * reason — one copy gets its lower half drawn white on the tide, which is a contrast
+ * ratio of about 1.5 to 1. Not dim. Gone.
+ *
+ * #A8D6CE, not the lime this wore until 10 Dec 2026. Every colour below is that accent
+ * through the app's own three mixes — 65% and 85% toward white for the halo and the
+ * specular, 34% toward black for the wave behind — so the page states the recipe, never
+ * a sampled pixel.
+ *
+ * The surface is a wave, not a line, and the wave is the port: WatchTide in
+ * OverloadWatch/RestScreen.swift, whose figures came off an FFT of a reference video
+ * rather than off taste. They carry over unchanged because every amplitude there is a
+ * proportion of the surface's own length. What does not carry over is anything in points
+ * — the haze's band, the glow's reach, the stroke widths — so those are scaled by the
+ * drawn screen against a 40 mm watch's 162 pt of width.
+ *
+ * The Skip card is solid, not a 7% white, so the surface passes behind the button rather
+ * than cutting it in half, and it is identical in both palettes so the two copies line up
+ * exactly. Over the last ten seconds the digits kick and settle on each one, and the heart
+ * beats at the rate it is showing. v2.js ticks it at 12 Hz: 4 Hz was right for a line that
+ * moved a fraction of a pixel a frame and is wrong for water, where one traverse takes
+ * 3.1 s and the eye reads stepping rather than flowing.
  *
  * Every measurement below is a fraction of the screen's own width, taken off
  * `watch-rest.webp` — the capture this replaces — so the two are the same screen.
- * Reduced motion, print and no-JS keep that capture's own frame: 1:13, --rest .5985.
+ * Reduced motion, print and no-JS keep that capture's own frame: 1:13, --rest .5985,
+ * with a straight edge, since the wave is the one part that needs a script.
  */
 .wface {
   --sw: calc(var(--w) * .896);          /* the screen: the body less its two bezels */
@@ -476,35 +608,109 @@ b, strong { font-weight: 600; }
 .wface.over { opacity: 0; }             /* the hand-over at 0:00, before it begins again */
 .wface > * { position: absolute; z-index: 1; }
 
-/* done × the screen, anchored to the bottom, with the line along its top edge. */
-.wf-field { left: 0; right: 0; bottom: 0; z-index: 0;
-            height: calc(var(--rest) * 100%); background: rgba(201, 250, 62, .13); }
-.wf-field::before { content: ""; position: absolute; inset: 0 0 auto;
-                    height: max(1.5px, calc(var(--sw) * .0134)); background: #c9fa3e; }
+/* The still frame. A full-screen accent gradient — the fade under the clock is of the
+   SCREEN, not of the field, so it cannot be a gradient on the field's own box — clipped
+   to the bottom `--rest` of it, with the line along the cut. 23.4% is the watch's 46pt
+   of fade over a 40mm's 197pt of screen; above about 60pt the ramp reaches the REST row,
+   which is then black on a mid olive, the one background that suits neither ink. */
+.wf-field { inset: 0; z-index: 0;
+            background: linear-gradient(to bottom, rgba(168, 214, 206, 0) 0,
+                                        rgba(168, 214, 206, .92) 23.4%,
+                                        rgba(168, 214, 206, .92) 100%);
+            clip-path: inset(calc((1 - var(--rest)) * 100%) 0 0 0); }
+.wf-field::before { content: ""; position: absolute; left: 0; right: 0;
+                    top: calc((1 - var(--rest)) * 100%);
+                    height: max(1.5px, calc(var(--sw) * .0134)); background: #f2f9f8; }
+
+/* The tide itself, in two layers because the inverted copy of the screen goes between
+   them: the body below, the light that rides the surface above. Both are px user units —
+   no viewBox — so the same path string clips an HTML element, which is how the second
+   copy of the content gets cut to the water. */
+.wf-tide { inset: 0; width: 100%; height: 100%; display: none; }
+.wf-tide--a { z-index: 0; }
+.wf-tide--b { z-index: 3; }
+.wface.live .wf-tide { display: block; }
+.wface.live .wf-field { display: none; }
+
+.t-back { fill: #6f8d88; fill-opacity: .92; }    /* TideInk.deep, accent 34% into black */
+/* The gradient, mask and clip references are set inline by v2.js, not here: the page
+   draws this screen twice now, and one stylesheet rule would point both copies at the
+   first one's defs. The ids are suffixed per instance there for the same reason. */
+/* Two strokes riding the same curve: a soft halo straddling the edge — half of it lands
+   on the dry side, the only light anything up there gets — and the specular line on top. */
+.t-halo { fill: none; stroke: #e1f1ee; stroke-opacity: .57; }
+.t-spec { fill: none; stroke: #f2f9f8; stroke-opacity: .2375; }
+
+/* ------------------------------------------------- the hero's watch, in Volt
+ * ASKED FOR, AND NOT WHAT THE WATCH DOES. The watch app has no theme system: its
+ * accent is #A8D6CE whatever the phone is set to, fixed on 10 Dec 2026 by a
+ * clock-contrast ladder (OverloadWatch/WatchTheme.swift). A visitor who flips this
+ * switch and sees the wrist follow will conclude the watch has a Volt theme. If that
+ * is ever to become true it is WatchTheme that has to change, not this block — and
+ * then this block should be deleted rather than kept in step by hand.
+ *
+ * Scoped to the hero, which is the only place the switch reaches. Section 05's
+ * wrist art stays Teal, with the Teal phone shots around it.
+ *
+ * No value here is sampled. Each is the lime put through the same three mixes the
+ * Teal set above uses — 34% to black, 65% and 85% to white — which reproduce that
+ * set exactly from #A8D6CE, so the recipe is the thing being stated, not a pixel. */
+.is-volt .hero .wface .g-accent stop { stop-color: #c9fa3e; }
+.is-volt .hero .wface .g-haze stop   { stop-color: #c9fa3e; }
+.is-volt .hero .wface .g-glow stop   { stop-color: #ecfdbb; }
+.is-volt .hero .wface .t-back { fill: #85a529; }
+.is-volt .hero .wface .t-halo { stroke: #ecfdbb; }
+.is-volt .hero .wface .t-spec { stroke: #f7fee2; }
+.is-volt .hero .wface.closing .wf-count { color: #c9fa3e; }
+/* The no-JS still frame, which carries the same water as a flat fill. */
+.is-volt .hero .wface .wf-field {
+  background: linear-gradient(to bottom, rgba(201, 250, 62, 0) 0,
+                              rgba(201, 250, 62, .92) 23.4%,
+                              rgba(201, 250, 62, .92) 100%);
+}
+
+/* The same screen in RestInk.onAccent. Clipped to a straight edge by default and to the
+   wave once the script is running. */
+.wf-ink { inset: 0; z-index: 2; --dim: rgba(0, 0, 0, .55); color: #000;
+          clip-path: inset(calc((1 - var(--rest)) * 100%) 0 0 0); }
+.wf-ink > * { position: absolute; }
+.wf-ink .wf-heart { fill: rgba(0, 0, 0, .70); }
+.wface.closing .wf-ink .wf-count { color: #000; }   /* RestInk.onAccent.hot */
+/* Deliberately NOT inverted: see RestInk.card. */
+.wf-ink .wf-skip { background: #16161a; color: #fff; }
 
 /* watchOS draws the clock, and nothing in the app can restyle it. */
-.wf-time { top: 6.7%; right: 6.2%; font-size: calc(var(--sw) * .0776); font-weight: 600;
-           letter-spacing: -.012em; }
+/* Every label on the face is set EIGHT times too big and scaled down by eight. At its
+   real size the smallest is about 4px, and a browser with a minimum font size (Chrome in
+   a Chinese locale defaults to 12px; Safari has a setting) lifts all of them to that
+   floor, so REST and "next" came out as big as the countdown and ran off the screen.
+   A scaled element keeps its computed size, so the floor never applies. Each label
+   scales about the point it is anchored by, and none may wrap at the large size. */
+.wface { --k: 8; }
+.wf-time, .wf-key, .wf-hr, .wf-count, .wf-next, .wf-skip b { white-space: nowrap; scale: calc(1 / var(--k)); }
+
+.wf-time { top: 6.7%; right: 6.2%; font-size: calc(var(--sw) * .0776 * var(--k)); font-weight: 600;
+           letter-spacing: -.012em; transform-origin: 100% 0; }
 
 .wf-key { left: 10.8%; top: 32.2%; translate: 0 -50%; color: var(--dim);
-          font-size: calc(var(--sw) * .0486); font-weight: 600; letter-spacing: .19em;
-          text-transform: uppercase; }
+          font-size: calc(var(--sw) * .0486 * var(--k)); font-weight: 600; letter-spacing: .19em;
+          text-transform: uppercase; transform-origin: 0 50%; }
 
 /* Never the accent: the accent answers "what now", a pulse answers "how am I". */
 .wf-hr { right: 10.8%; top: 31.9%; translate: 0 -50%; color: var(--dim);
-         display: flex; align-items: center; gap: calc(var(--sw) * .018);
-         font-size: calc(var(--sw) * .0599); font-weight: 600; }
-.wf-heart { width: calc(var(--sw) * .055); height: auto; fill: #ff5a5a; }
+         display: flex; align-items: center; gap: calc(var(--sw) * .018 * var(--k));
+         font-size: calc(var(--sw) * .0599 * var(--k)); font-weight: 600; transform-origin: 100% 50%; }
+.wf-heart { width: calc(var(--sw) * .055 * var(--k)); height: auto; fill: #ff5a5a; }
 .is-in .wf-heart { animation: wf-beat .4839s ease-in-out infinite alternate; }
 @keyframes wf-beat { to { scale: 1.18; } }   /* 1.18 at 62 bpm: 60/62/2 a half-beat */
 
-.wf-count { left: 0; right: 0; top: 45.7%; translate: 0 -50%; text-align: center;
+.wf-count { left: 50%; top: 45.7%; translate: -50% -50%; text-align: center;
             font-family: ui-rounded, "SF Pro Rounded", var(--text);
-            font-size: calc(var(--sw) * .1497); font-weight: 700; letter-spacing: -.01em;
+            font-size: calc(var(--sw) * .1497 * var(--k)); font-weight: 700; letter-spacing: -.01em;
             transition: color .28s linear; }
-.wface.closing .wf-count { color: #c9fa3e; }   /* RestInk.onBlack.hot */
+.wface.closing .wf-count { color: #a8d6ce; }   /* RestInk.onBlack.hot */
 .wf-count.kick { animation: wf-kick .32s ease-in-out; }
-@keyframes wf-kick { 50% { scale: 1.07; } }
+@keyframes wf-kick { 50% { scale: calc(1.07 / var(--k)); } }
 
 /* One digit cell. The old numeral leaves downward and the new one arrives from above,
    because the number is going down — SwiftUI calls this numericText(countsDown:). */
@@ -516,14 +722,15 @@ b, strong { font-weight: 600; }
 @keyframes wf-in  { from { translate: 0 -62%; opacity: 0; } }
 @keyframes wf-out { from { translate: 0 0; opacity: 1; } to { translate: 0 62%; opacity: 0; } }
 
-.wf-next { left: 0; right: 0; top: 59.4%; translate: 0 -50%; text-align: center;
-           color: var(--dim); font-size: calc(var(--sw) * .0634); font-weight: 500;
+.wf-next { left: 50%; top: 59.4%; translate: -50% -50%; text-align: center;
+           color: var(--dim); font-size: calc(var(--sw) * .0634 * var(--k)); font-weight: 500;
            letter-spacing: .036em; }
 
 /* Outline, not filled: cutting a rest short is an override, not the expected move. */
 .wf-skip { left: 10.7%; right: 10.7%; top: 64.9%; height: 18.2%;
            display: grid; place-items: center; border-radius: 999px; background: #16161a;
-           font-size: calc(var(--sw) * .0802); font-weight: 600; letter-spacing: .015em; }
+           font-size: calc(var(--sw) * .0802 * var(--k)); font-weight: 600; letter-spacing: .015em; }
+.wf-skip b { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font: inherit; }
 
 /* The light a device sits in. A soft teal pool behind it, clipped to a circle, so the
    phone reads as standing on the page rather than pasted onto it. */
@@ -539,6 +746,16 @@ b, strong { font-weight: 600; }
 @media (max-width: 920px) { .hero-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 6vw, 60px); } }
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .hero-note { font-size: 13px; color: var(--ink-3); }
+/* The theme switch rides above the devices rather than at the foot of the copy. At the
+   foot it was the last thing in the taller column and fell off the bottom of any window
+   under ~870px — 112px below the fold at 1440x760, which is a laptop. Here it is in the
+   half of the hero it actually controls, near the top of it, and the only way to lose it
+   is to scroll the hero off the screen entirely. */
+.hero-show { display: grid; gap: clamp(14px, 2vw, 22px); }
+/* Only the switch is centred. `justify-items: center` on the wrapper collapses the fan:
+   it is its own `container-type: inline-size`, and its devices are sized from 100cqw, so
+   shrink-to-fit makes that width depend on itself and the whole cluster renders at zero. */
+.hero-show > .themer { justify-self: center; }
 
 /* Three phones, the middle one forward. --fan opens them out as the page arrives. */
 /* One unit, one truth: --u is a phone's width, and every device is sized off it in the
@@ -559,6 +776,16 @@ b, strong { font-weight: 600; }
 .fan .phone--l { translate: calc(var(--fan, 1) * 12px) calc(-24px + (1 - var(--fan, 1)) * 26px); rotate: calc(var(--fan, 1) * -3.2deg); }
 
 .fan .phone--mid { translate: 0 calc((1 - var(--fan, 1)) * 18px); }
+/* The watch leads the fan, on the left, because the Duo has the right-hand end and the
+   two things that say "foldable" are on its trailing edge. Small and in front: a watch
+   beside a phone is about half its width, and standing it behind the phones would hide
+   the one device in the group that is actually moving. */
+/* Back after a day out: four devices was one too many while the watch was lime and
+   fought the page for attention. In the accent it belongs to the group. */
+.fan .watch--fan { --w: calc(var(--u) * .56); z-index: 3;
+  margin-right: calc(var(--u) * -.17); margin-bottom: calc(var(--u) * .04);
+  translate: calc(var(--fan, 1) * 22px) calc((1 - var(--fan, 1)) * 30px);
+  rotate: calc(var(--fan, 1) * -5.5deg); }
 .fan .glow { inset: 14% -6% -12%; }
 
 /* Four facts, named once, before any of them is shown. */
@@ -592,6 +819,22 @@ b, strong { font-weight: 600; }
   border: 1px solid var(--hair); border-radius: var(--r); background: var(--card);
   box-shadow: var(--nudge);
 }
+/* The switch between the two findings borrows the theme switch's pill and buttons, so the
+   page has one kind of switch. Hidden without JS, where both panes stack instead. */
+.curve-switch { display: none; }
+.js .curve-switch { display: inline-flex; gap: 3px; padding: 3px; margin-bottom: 18px;
+  border-radius: 999px; background: var(--sink); box-shadow: inset 0 0 0 1px var(--hair-2); }
+.curve-switch .themer-b { font-size: 13px; padding: 8px 16px; }
+.curve-pane + .curve-pane { margin-top: 28px; }
+/* With JS the panes share one grid cell, so the card is as tall as the taller chart and
+   does not jump when you switch. Each pane carries its own --draw, so the chart you
+   switch to draws itself in like the first one did on arrival. */
+.js .curve-panes { display: grid; }
+.js .curve-pane { grid-area: 1 / 1; margin: 0; --draw: 0;
+  transition: --draw 1.5s var(--ease) .12s, opacity .3s var(--ease), visibility 0s linear 0s; }
+.js .curve-pane:not(.is-on) { opacity: 0; visibility: hidden;
+  transition: --draw 0s, opacity .2s var(--ease), visibility 0s linear .2s; }
+.js .curve-fig.is-in .curve-pane.is-on { --draw: 1; }
 .curve-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 14px; }
 .curve-top h3 { font-size: 15.5px; font-weight: 600; letter-spacing: -.012em; }
 .curve-top span { font-size: 13px; color: var(--ink-3); }
@@ -606,6 +849,27 @@ b, strong { font-weight: 600; }
 }
 .curve-fill { fill: var(--teal-wash); opacity: calc(var(--draw, 1) * .85); }
 .curve-tick { fill: var(--teal); opacity: calc(var(--draw, 1) * 1); }
+
+/* The band the app actually aims at, so the four names have something to sit in
+   rather than floating under the axis. */
+.curve-zone { fill: var(--teal-wash); opacity: .5; }
+/* The asymptote. The caption's claim — growth never switches off — is a line the
+   curve approaches and does not touch, which is easier to see than to read. */
+.curve-ceil { stroke: var(--teal-soft); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+.curve-ceil-t { font: 500 10.5px var(--text); fill: var(--teal-soft); letter-spacing: .03em; }
+/* The point the figure exists to make, and it is now the curve's own shape: every
+   riser is the gain that pair of sets bought. This replaced a second series — a strip
+   of fifteen bars under the curve — that was arithmetically right and read backwards,
+   because it shared the curve's x axis while plotting the curve's *slope*. Two charts
+   meant two things to hold at once; one staircase means none. These two labels are all
+   the words it needs: name the first step and the last, and the fourteen between them
+   explain themselves. */
+.curve-step-t { font: 600 10.5px var(--text); fill: var(--ink-3); letter-spacing: .02em; }
+.curve-lab--on { fill: var(--teal); }
+/* The effort chart's second series. Strength is the control the claim is made against, so
+   it is drawn in ink, not the accent, and its label stays grey while muscle's is teal. */
+.curve-line--quiet { stroke: var(--ink-3); stroke-width: 1.8; }
+.curve-step-t--on { fill: var(--teal); }
 .curve-ax { font: 500 11px var(--text); fill: var(--ink-3); letter-spacing: .04em; }
 .curve-lab { font: 600 11.5px var(--text); fill: var(--ink-2); }
 .curve-note { margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); }
@@ -636,7 +900,7 @@ a.paper:hover { transform: translateY(-2px); box-shadow: var(--lift); border-col
 /* A phone that stays put while the page scrolls past it, and the caption beside it steps
    through what is on the screen. The screens are stacked and cross-faded on --step. */
 .seq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 90px); align-items: start; }
-.seq-stick { position: sticky; top: calc(var(--bar) + clamp(24px, 5vh, 60px)); display: flex; justify-content: center; }
+.seq-stick { position: sticky; top: calc(var(--bar) + clamp(24px, 5vh, 60px)); }
 .seq-stick .phone { --w: clamp(230px, 25vw, 320px); }
 .seq-stick .glow { inset: 10% -14% -10%; }
 /* The screens are stacked and cross-faded. With no JS only the first is shown, which is
@@ -645,6 +909,46 @@ a.paper:hover { transform: translateY(-2px); box-shadow: var(--lift); border-col
 .seq .screen img + img { opacity: 0; }
 .js .seq .screen img { opacity: 0; }
 .js .seq .screen img.is-on { opacity: 1; }
+
+/* ------------------------------------------------------------- theme switch
+ * Two themes ship, and the page showed only one of them. This is a segmented
+ * control under the sticky phone; it swaps which capture is up without touching
+ * the scroll logic, which still owns *which screen* you are looking at.
+ *
+ * It does nothing without JS, so it is hidden until the `js` class lands. */
+.themer { display: none; }
+/* The label sits OUTSIDE the pill track. Inside it, sharing the track's background
+   and sitting in the same row as the options, it read as a third option — a greyed-out
+   one, which is worse than no label at all. The track holds only things you can press. */
+.js .themer { display: inline-flex; align-items: center; gap: 11px; }
+.themer-k {
+  font: 600 10.5px/1 var(--text); letter-spacing: .11em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.themer-track {
+  display: inline-flex; gap: 3px; padding: 3px;
+  border-radius: 999px; background: var(--sink);
+  box-shadow: inset 0 0 0 1px var(--hair-2);
+}
+.themer-b {
+  appearance: none; border: 0; cursor: pointer;
+  font: 600 13.5px/1 var(--text); letter-spacing: .01em;
+  color: var(--ink-3); background: transparent;
+  padding: 9px 19px; border-radius: 999px;
+  transition: color .3s var(--ease), background .3s var(--ease), box-shadow .3s var(--ease);
+}
+.themer-b:hover { color: var(--ink-2); }
+.themer-b.is-on { color: var(--ink); background: var(--card); box-shadow: var(--nudge); }
+/* The Volt pill wears its own theme once it is the live one, so the control states
+   the choice instead of only labelling it. */
+.themer-b[data-pick="volt"].is-on { color: #d6ff4b; background: #0b0d0b; box-shadow: var(--nudge); }
+
+/* One size, because there is one switch. It wore a `--lg` modifier for a day, when
+   section 02 had a compact one as well; both the second switch and the modifier are
+   gone. Sized down from that large version on 10 Dec 2026 — at 230x46 it drew the eye
+   harder than the devices it controls — but not all the way back to the old compact
+   numbers, because this is the control someone has to FIND and it already hid once.
+   Measured: 230x46 before, 192x38 now, 175x35 if it ever needs to be quieter still. */
 .seq-stick { order: 2; }
 
 .steps { display: grid; gap: clamp(30px, 16vh, 140px); padding-block: clamp(10px, 9vh, 90px) clamp(40px, 18vh, 160px); }
@@ -916,6 +1220,7 @@ a.paper:hover { transform: translateY(-2px); box-shadow: var(--lift); border-col
   .leg--up::before { background-position: 0 calc(100% + 54px), 0 0; }
   .rail { scroll-snap-type: none; }
   .js .duo { --fold: 1; transition: none; }
+  .js .curve-pane { --draw: 1; transition: none; }
   .wface { --rest: .5985; opacity: 1; }
   .wface .wf-heart, .wface .wf-count,
   .wface .wf-d .now, .wface .wf-d .was { animation: none; }
